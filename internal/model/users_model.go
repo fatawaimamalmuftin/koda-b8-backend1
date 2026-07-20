@@ -1,0 +1,16 @@
+package model
+
+import "time"
+
+type User struct {
+	ID        int       `json:"id"`
+	Email     string    `json:"email"`
+	Pass      string    `json:"-"`
+	CreatedAt time.Time `json:"createdAt"`
+	UpdateAt  time.Time `json:"updateAt"`
+}
+
+type CreateUserRequest struct {
+	Email string `json:"email"`
+	Pass  string `json:"-"`
+}

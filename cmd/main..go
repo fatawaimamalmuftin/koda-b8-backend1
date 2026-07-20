@@ -1,0 +1,16 @@
+package main
+
+import (
+	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/di"
+	"github.com/gin-gonic/gin"
+)
+
+func main() {
+	container := di.NewContainer()
+
+	r := gin.Default()
+
+	r.POST("/register", container.UserHandler.Create)
+
+	r.Run(":8080")
+}

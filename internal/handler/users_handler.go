@@ -1,0 +1,45 @@
+package handler
+
+import (
+	"fmt"
+	"net/http"
+
+	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/lib"
+	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/model"
+	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/svc"
+	"github.com/gin-gonic/gin"
+)
+
+type UserHandler struct {
+	svc *svc.UserService
+}
+
+func NewUserHandler(svc *svc.UserService) *UserHandler {
+	return &UserHandler{
+		svc: svc,
+	}
+}
+
+func (h *UserHandler) Create(ctx *gin.Context) {
+	email := ctx.PostForm("email")
+	pass := ctx.PostForm("pass")
+
+	newUser, err := h.svc.Create(&model.CreateUserRequest{
+		Email: email,
+		Pass:  pass,
+	})
+
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, lib.Response{
+			Succsess: false,
+			Massage:  err.Error(),
+		})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, lib.Response{
+		Succsess: true,
+		Massage:  fmt.Sprintf("User %s Created", newUser.Email),
+		Results:  newUser,
+	})
+}

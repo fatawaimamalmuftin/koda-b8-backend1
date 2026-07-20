@@ -1,0 +1,34 @@
+package svc
+
+import (
+	"errors"
+
+	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/model"
+	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/repo"
+)
+
+type UserService struct {
+	repo *repo.UserRepo
+}
+
+func NewUserService(repo repo.UserRepo) *UserService {
+	return &UserService{
+		repo: &repo,
+	}
+}
+
+func (s *UserService) Create(data *model.CreateUserRequest) (*model.User, error) {
+	if data.Email == "" {
+		return nil, errors.New("Email wajib diisi . . .")
+	}
+
+	if data.Pass == "" {
+		return nil, errors.New("Password wajib diisi . . .")
+	}
+
+	if len(data.Pass) < 6 {
+		return nil, errors.New("Password mininal 6 karakter . . .")
+	}
+
+	return s.repo.Create(data)
+}
