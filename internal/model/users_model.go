@@ -7,7 +7,7 @@ type User struct {
 	Email     string    `json:"email"`
 	Pass      string    `json:"pass"`
 	CreatedAt time.Time `json:"createdAt"`
-	UpdateAt  time.Time `json:"updateAt"`
+	UpdatedAt time.Time `json:"updatedAt"`
 }
 
 type CreateUserRequest struct {
