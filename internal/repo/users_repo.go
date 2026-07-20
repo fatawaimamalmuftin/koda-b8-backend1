@@ -4,16 +4,16 @@ import (
 	"errors"
 
 	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/model"
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"golang.org/x/net/context"
 )
 
 type UserRepo struct {
 	// data []model.User
-	db *pgx.Conn
+	db *pgxpool.Pool
 }
 
-func NewUserRepo(db *pgx.Conn) *UserRepo {
+func NewUserRepo(db *pgxpool.Pool) *UserRepo {
 	return &UserRepo{
 		db: db,
 	}

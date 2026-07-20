@@ -4,12 +4,12 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func NewDB() (*pgx.Conn, error) {
+func NewDB() (*pgxpool.Pool, error) {
 
-	conn, err := pgx.Connect(
+	db, err := pgxpool.New(
 		context.Background(),
 		"postgres://admin:1234@localhost:5432/backendLogin",
 	)
@@ -18,7 +18,12 @@ func NewDB() (*pgx.Conn, error) {
 		return nil, err
 	}
 
+	err = db.Ping(context.Background())
+	if err != nil {
+		return nil, err
+	}
+
 	fmt.Println("Database Connected")
 
-	return conn, nil
+	return db, nil
 }
