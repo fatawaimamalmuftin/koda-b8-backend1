@@ -1,0 +1,7 @@
+CREATE TABLE users (
+    id_user INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email VARCHAR(30) NOT NULL,
+    pass VARCHAR(50) NOT NULL,
+    createdat TIMESTAMP DEFAULT Now(),
+    updatedat TIMESTAMP DEFAULT Now()
+);
