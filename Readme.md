@@ -2,11 +2,11 @@
 erDiagram
 
 User {
-    id int PK
-    email string
-    pass string 
-    createdat date
-    updatedat date
+    id serial PK
+    email varchar not null unique
+    pass varchar not null 
+    createdat timestamp not null
+    updatedat timestamp not null
 }
 
 ```
