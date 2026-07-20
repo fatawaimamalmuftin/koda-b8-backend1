@@ -32,3 +32,14 @@ func (s *UserService) Create(data *model.CreateUserRequest) (*model.User, error)
 
 	return s.repo.Create(data)
 }
+
+func (s *UserService) Login(email, pass string) (*model.User, error) {
+	user, err := s.repo.FindByEmail(email)
+	if err != nil {
+		return nil, err
+	}
+	if user.Pass != pass {
+		return nil, errors.New("password salah . . .")
+	}
+	return user, nil
+}

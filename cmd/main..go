@@ -12,5 +12,7 @@ func main() {
 
 	r.POST("/register", container.UserHandler.Create)
 
+	r.POST("/login", container.UserHandler.Login)
+
 	r.Run(":8080")
 }

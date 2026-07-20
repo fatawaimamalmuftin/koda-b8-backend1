@@ -1,6 +1,7 @@
 package repo
 
 import (
+	"errors"
 	"time"
 
 	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/model"
@@ -28,4 +29,13 @@ func (r *UserRepo) Create(data *model.CreateUserRequest) (*model.User, error) {
 	r.data = append(r.data, user)
 
 	return &user, nil
+}
+
+func (r *UserRepo) FindByEmail(email string) (*model.User, error) {
+	for _, user := range r.data {
+		if user.Email == email {
+			return &user, nil
+		}
+	}
+	return nil, errors.New("User ga ada . . .")
 }

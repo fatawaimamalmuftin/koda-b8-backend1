@@ -43,3 +43,22 @@ func (h *UserHandler) Create(ctx *gin.Context) {
 		Results:  newUser,
 	})
 }
+
+func (h *UserHandler) Login(ctx *gin.Context) {
+	email := ctx.PostForm("email")
+	pass := ctx.PostForm("pass")
+
+	user, err := h.svc.Login(email, pass)
+	if err != nil {
+		ctx.JSON(http.StatusBadRequest, lib.Response{
+			Succsess: false,
+			Massage:  err.Error(),
+		})
+		return
+	}
+	ctx.JSON(http.StatusOK, lib.Response{
+		Succsess: true,
+		Massage:  "Login berhasil . . .",
+		Results:  user,
+	})
+}
