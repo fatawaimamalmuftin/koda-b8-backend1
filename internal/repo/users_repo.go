@@ -2,40 +2,56 @@ package repo
 
 import (
 	"errors"
-	"time"
 
 	"github.com/fatawaimamalmuftin/koda-b8-backend/internal/model"
+	"github.com/jackc/pgx/v5"
+	"golang.org/x/net/context"
 )
 
 type UserRepo struct {
-	data []model.User
+	// data []model.User
+	db *pgx.Conn
 }
 
-func NewUserRepo() *UserRepo {
-	return &UserRepo{}
+func NewUserRepo(db *pgx.Conn) *UserRepo {
+	return &UserRepo{
+		db: db,
+	}
 }
 
 func (r *UserRepo) Create(data *model.CreateUserRequest) (*model.User, error) {
-	id := len(r.data) + 1
 
-	user := model.User{
-		ID:        id,
-		Email:     data.Email,
-		Pass:      data.Pass,
-		CreatedAt: time.Now(),
-		UpdateAt:  time.Now(),
+	query := `INSERT INTO users(email, pass)
+	VALUES($1,$2)
+	RETURNING id_user,email,pass,createdat,updatedat`
+
+	var user model.User
+
+	err := r.db.QueryRow(context.Background(), query, data.Email, data.Pass).Scan(
+		&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt,
+	)
+
+	if err != nil {
+		return nil, err
 	}
-
-	r.data = append(r.data, user)
 
 	return &user, nil
 }
 
 func (r *UserRepo) FindByEmail(email string) (*model.User, error) {
-	for _, user := range r.data {
-		if user.Email == email {
-			return &user, nil
-		}
+	query := `SELECT * FROM users WHERE email=$1`
+
+	var user model.User
+
+	err := r.db.QueryRow(
+		context.Background(), query, email,
+	).Scan(
+		&user.ID, &user.Email, &user.Pass, &user.CreatedAt, &user.UpdatedAt,
+	)
+
+	if err != nil {
+		return nil, errors.New("user tidak di temukan . . .")
 	}
-	return nil, errors.New("User ga ada . . .")
+
+	return &user, nil
 }
