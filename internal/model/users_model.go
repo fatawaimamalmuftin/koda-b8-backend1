@@ -11,6 +11,6 @@ type User struct {
 }
 
 type CreateUserRequest struct {
-	Email string `json:"email"`
-	Pass  string `json:"pass"`
+	Email string `json:"email"` // form:"email" binding:"required.email"
+	Pass  string `json:"pass"`  // form:"pass" binding:"required"
 }
